@@ -24,7 +24,7 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-            - name: Run Playwright tests
+      - name: Run Playwright tests
         timeout-minutes: 5
         env:
           TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
