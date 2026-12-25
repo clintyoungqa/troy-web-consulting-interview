@@ -133,14 +133,21 @@ accompanying QA workbook.
 
 ## Continuous Integration
 
-A manually triggered GitHub Actions workflow is included.
-It is configured to execute the regression suite across all
-three browser projects.
+## Continuous Integration
 
-The workflow requires four repository secrets corresponding
-to the credential environment variables.
+A manually triggered GitHub Actions workflow executes the
+regression suite across Chromium, Firefox, and WebKit on
+an Ubuntu runner.
 
-The workflow has not yet been validated on GitHub Actions.
+Credentials are managed through GitHub Actions Secrets
+and are not committed to the repository.
+
+Validated on December 24, 2026:
+
+- Tests passed: 18/18
+- Test execution time: 41.5 seconds
+- CI job duration: 1 minute, 30 seconds
+- Workflow status: Successful
 
 ## Automation Strategy
 
