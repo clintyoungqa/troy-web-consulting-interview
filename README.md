@@ -9,10 +9,14 @@ and test automation for the Library Application.
 ## Automation Framework
 
 - Playwright
-- TypeScript
+- TypeScript – UI test automation
+- JavaScript – API test automation
 - Page Object Model (POM)
+- REST API testing and response validation
 - Chromium, Firefox, and WebKit
-- GitHub Actions workflow
+- Dedicated browser-independent API project
+- GitHub Actions continuous integration
+- HTML test reporting
 
 ## Project Structure
 
@@ -23,6 +27,7 @@ pages/
 tests/
   books.spec.ts
   login.spec.ts
+  registration.spec.js
 .github/
   workflows/
     playwright.yml
@@ -66,7 +71,7 @@ Use valid test accounts for each application role.
 
 ## Running Automated Tests
 
-Run all configured browsers:
+Run all browser and API projects:
 
 ```bash
 npx playwright test
@@ -78,10 +83,16 @@ Run Chromium only:
 npx playwright test --project=chromium
 ```
 
-Run tests with visible browsers:
+Run API tests independently:
 
 ```bash
-npx playwright test --headed
+npx playwright test --project=api
+```
+
+Run Chromium tests with a visible browser:
+
+```bash
+npx playwright test --project=chromium --headed
 ```
 
 View the HTML test report:
@@ -95,59 +106,84 @@ execution policies prevent the commands from running.
 
 ## Automated Regression Coverage
 
-| Test ID | Scenario |
-|---|---|
-| TC-001 | Successful login with valid credentials |
-| TC-002 | Invalid login with incorrect password |
-| TC-003 | Successful logout |
-| TC-015 | Search for an existing book title |
-| TC-018 | Navigate Next and Previous pages |
-| TC-023 | General User cannot edit a book |
+| Test ID | Scenario | Test Type |
+|---|---|---|
+| TC-001 | Successful login with valid credentials | UI – TypeScript |
+| TC-002 | Invalid login with incorrect password | UI – TypeScript |
+| TC-003 | Successful logout | UI – TypeScript |
+| TC-015 | Search for an existing book title | UI – TypeScript |
+| TC-018 | Navigate Next and Previous pages | UI – TypeScript |
+| TC-023 | General User cannot edit a book | UI – TypeScript |
+| TC-036 | Reject registration with an invalid password | API – JavaScript |
+
+Six UI test cases execute across three browser projects.
+The JavaScript API test executes independently to avoid
+redundant browser-independent requests.
+
+## API Testing
+
+The registration API test validates server-side password
+requirements using a direct HTTP POST request.
+
+Assertions include:
+
+- HTTP 400 Bad Request
+- Missing digit validation error
+- Missing uppercase character validation error
+
+Unique synthetic email addresses are generated for each
+execution. No successful account creation is expected.
 
 ## Execution Results
 
 Executed locally on December 24, 2026.
 
-| Browser | Passed | Failed |
+| Project | Passed | Failed |
 |---|---:|---:|
 | Chromium | 6 | 0 |
 | Firefox | 6 | 0 |
 | WebKit | 6 | 0 |
-| Total | 18 | 0 |
+| JavaScript API | 1 | 0 |
+| Total | 19 | 0 |
 
-Total execution time: 53.5 seconds.
+- Unique automated test cases: 7
+- Total automated executions: 19
+- Pass rate: 100%
+- Total execution time: 28.5 seconds
 
 ## Manual Testing Summary
 
-- 33 manual test cases designed
-- 31 manual test cases executed
-- 27 passed
-- 4 failed
-- 2 not executed
-- 3 confirmed defects
-- 1 observation pending requirements clarification
+- 34 manual test cases designed
+- 34 manual test cases executed
+- 31 passed
+- 3 failed
+- 0 not executed
+- 100% execution coverage
+- 91.2% pass rate
 
-Detailed requirements, manual test cases, results, findings,
-screenshots, and release recommendations are provided in the
-accompanying QA workbook.
-
-## Continuous Integration
+Detailed requirements, manual test cases, execution results,
+defects, observations, supporting evidence, and release
+recommendations are provided in the accompanying QA workbook.
 
 ## Continuous Integration
 
 A manually triggered GitHub Actions workflow executes the
-regression suite across Chromium, Firefox, and WebKit on
-an Ubuntu runner.
+regression suite across Chromium, Firefox, WebKit, and a
+dedicated API project on an Ubuntu runner.
 
 Credentials are managed through GitHub Actions Secrets
 and are not committed to the repository.
 
 Validated on December 24, 2026:
 
-- Tests passed: 18/18
-- Test execution time: 41.5 seconds
-- CI job duration: 1 minute, 30 seconds
+- Tests passed: 19/19
+- Test execution time: 43 seconds
+- CI job duration: 1 minute, 43 seconds
 - Workflow status: Successful
+
+An earlier CI attempt timed out during environment setup.
+A subsequent run completed successfully without changes
+to the test code or configuration.
 
 ## Automation Strategy
 
@@ -155,9 +191,15 @@ Automation prioritizes stable, repeatable regression scenarios
 that provide meaningful coverage without unnecessarily changing
 shared application data.
 
-Registration and state-changing workflows remain manual for
-this assessment due to application stability and test data
-dependencies.
+UI automation uses TypeScript and the Page Object Model
+to improve maintainability and separation of responsibilities.
+
+JavaScript API automation demonstrates direct endpoint testing,
+HTTP response validation, and server-side input validation.
+
+Successful registration and other state-changing workflows
+remain manual due to application stability and shared test
+data dependencies.
 
 ## AI Usage
 
