@@ -77,6 +77,10 @@ Run all browser and API projects:
 npx playwright test
 ```
 
+```bash
+npx playwright test --project=chromium --project=firefox --project=webkit
+```
+
 Run Chromium only:
 
 ```bash
